@@ -4,6 +4,7 @@ import { Workout } from "./classes/Workout.js";
 const tbody = document.getElementById("setsContainer")
 const currentWorkout = JSON.parse(sessionStorage.getItem("currentWorkout")) ?? new Workout()
 sessionStorage.setItem("currentWorkout", JSON.stringify(currentWorkout));
+
 const dateInput = document.getElementById("dateInput")
 dateInput.setAttribute("value", currentWorkout.date)
 dateInput.addEventListener("input", () => {
