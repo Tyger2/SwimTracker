@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <title>Swim Set</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icon-180.png">
+</head>
+
+<body>
+    <h1>Swim Set</h1>
+    <table>
+        <tr>
+            <td><label for="reps">Reps</label></td>
+            <td><input id="reps" type="number" min="1" value="1"></td>
+        </tr>
+        <tr>
+            <td><label for="dist">Distance</label></td>
+            <td><input id="dist" type="number" min="0" step="25" value="100"></td>
+        </tr>
+        <tr>
+            <td><label for="stroke">Stroke</label></td>
+            <td><select name="stroke" id="stroke">
+                <option value="free">Freestyle</option>
+                <option value="breast">Breaststroke</option>
+                <option value="backstr">Backstroke</option>
+                <option value="bfly">Butterfly</option>
+                <option value="medly">Medly</option>
+                <option value="freebreast">Free/Breast</option>
+            </select>
+            <button id="addstroke">+</button></td>
+        </tr>
+        <tr>
+            <td><label for="intMin">Interval</label></td>
+            <td><input type="number" id="intMin" value="0">min <input type="number" id="intSec" value="0" step="5">sec</td>
+            
+        </tr>
+        <tr>
+            <td><label for="kick">Kick</label></td>
+            <td><input type="checkbox" id="kick"></td>
+        </tr>
+        <tr>
+            <td><label for="drill">Drill</label></td>
+            <td><input type="checkbox" id="drill"></td>
+        </tr>
+        <tr>
+            <td><label for="swim">Swim</label></td>
+            <td><input type="checkbox" id="swim"></td>
+        </tr>
+        <tr>
+            <td><label for="pull">Pull</label></td>
+            <td><input type="checkbox" id="pull" role="switch"></td>
+        </tr>
+        <tr>
+            <td><label for="easy">Easy</label></td>
+            <td><input type="checkbox" id="easy"></td>
+        </tr>
+        <tr>
+            <td><label for="sprint">Sprint</label></td>
+            <td><input type="checkbox" id="sprint"></td>
+        </tr>
+        <tr>
+            <td><label for="brokenDist">Broken by</label></td>
+            <td><input id="brokenDist" placeholder="distance" type="number" step="25" min="0"></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="padding-top: 10px; text-align: center;">
+            <label id="preview" style="font-style: italic;">Set Preview</label>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2"><hr color="#888888"/></td>
+        </tr>
+        <tr>
+            <td><button id="cancel" onclick="location.href='edit-workout.html'">Cancel</button></td>
+            <td style="text-align: right;"><button id="confirm">Confirm</button></td>
+        </tr>
+    </table>
+
+    <br>
+    <script type="module" src="edit-swim-set.js"></script>
+
+</body>
+</html>

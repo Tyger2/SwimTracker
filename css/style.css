@@ -1,0 +1,96 @@
+body{
+    background-image: url("waterTile.jpg");
+    font-size: 18px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("waterTile.jpg");
+    background-repeat: repeat;
+}
+
+a:link{
+    color:aqua;
+}
+
+a:visited{
+    color:cadetblue;
+}
+
+a:hover{
+    color:aquamarine;
+}
+
+a:active{
+    color:deepskyblue
+}
+
+input{
+    font-family: monospace;
+    font-size: 18px;
+    margin-right: 5px;
+    border-radius: 4px;
+}
+
+select{
+    font-family: monospace;
+    font-size: 18px;
+    border-radius: 4px;
+}
+
+button{
+    font-family: monospace;
+    font-size: 18px;
+    border-radius: 4px;
+}
+
+table{
+    font-family: monospace;
+    font-size: 18px;
+    width: 100%;
+    /* border-collapse: collapse; */
+}
+
+.setLabel{
+    font-family: monospace;
+    font-size: 16px;
+    display: block;
+    padding-left: 2em;
+    text-indent: -1em;
+}
+
+.iconButton{
+    font-size: 12px;
+}
+
+.swimSetRow{
+    padding: 10px;
+    font-size: 16px;
+    
+}
+
+.buttonStack{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+}
+
+.dateLabel {
+    white-space: pre-line;
+}
+
+/* td{
+    border-style: solid;
+    border-width: 2px;
+} */
+
+.alignRight{
+    display: flex;
+    flex-direction: row;
+    align-content: end;
+}
