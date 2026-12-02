@@ -1,6 +1,7 @@
 body{
     background-image: url("../img/waterTile.jpg");
     font-size: 18px;
+    margin: 0px;
 }
 
 body::before {
@@ -15,6 +16,7 @@ body::before {
 
 h1{
     font-family: monospace;
+    margin: 10px;
 }
 
 a:link{
@@ -50,6 +52,7 @@ button{
     font-family: monospace;
     font-size: 18px;
     border-radius: 4px;
+    min-height: 35px;
 }
 
 table{
@@ -97,4 +100,18 @@ table{
     display: flex;
     flex-direction: row;
     align-content: end;
+}
+
+#vbox{
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100vw;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#historyScrollBox{
+    flex-grow: 1;
+    overflow-y: auto;
 }

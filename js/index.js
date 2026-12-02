@@ -1,10 +1,10 @@
 import { Workout } from "./classes/Workout.js";
 import { SwimSet } from "./classes/SwimSet.js";
 
-const addWorkoutLink = document.getElementById("addWorkout")
+const addWorkoutButton = document.getElementById("addWorkout")
 const workoutsContainer = document.getElementById("workoutsContainer")
 
-addWorkoutLink.addEventListener("click", () =>{
+addWorkoutButton.addEventListener("click", () =>{
     sessionStorage.setItem("currentWorkout", JSON.stringify(new Workout()));
 
 })
