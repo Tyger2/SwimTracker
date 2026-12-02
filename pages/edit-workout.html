@@ -13,8 +13,28 @@
 </head>
 
 <body>
-    <h1>Workout</h1>
 
+    <div class="vbox">
+        <div style="text-align: center;">
+            <h1>Edit Workout</h1>
+            Date <input type="date" id="dateInput">
+        </div>
+
+        <div class="scrollBox">
+            <table id="setsContainer">
+                <!-- Set Rows go here -->
+            </table>
+        </div>
+
+        <div class="hbox">
+            <button id="cancel" onclick="location.href='../index.html'">Cancel</button>
+            <button onclick="window.location.href='./edit-swim-set.html'">Add Set</button>
+            <button id="confirmButton"  disabled="true">Confirm</button>
+        </div>
+    </div>
+
+    
+<!-- 
     <div id="setsDisplay">
     <table id="setsTable">
         <thead>
@@ -25,7 +45,7 @@
         </div>
 
         <tbody id="setsContainer">
-            <!-- Swim Sets Go here -->
+            
         </tbody>
 
         <tfoot>
@@ -33,14 +53,16 @@
                 <td colspan="2"><hr color="#888888"></td>
             </tr>
             <tr>
-                <td colspan="2", style="text-align: center; padding-bottom: 10px;"><a href="./edit-swim-set.html">Add Set</a></td>
+                <td colspan="2", style="text-align: center; padding-bottom: 10px;">
+                    <button onclick="window.location.href='./edit-swim-set.html'">Add Set</button>
+                </td>
             </tr>
             <tr>
                 <td><button id="cancel" onclick="location.href='../index.html'">Cancel</button></td>
                 <td style="text-align: right;"><button id="confirmButton"  disabled="true">Confirm</button></td>
             </tr>
         </tfoot>
-    </table>
+    </table> -->
 
     <script type="module" src="../js/edit-workout.js"></script>
 </body>

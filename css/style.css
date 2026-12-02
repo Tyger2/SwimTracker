@@ -1,6 +1,7 @@
 body{
     background-image: url("../img/waterTile.jpg");
     font-size: 18px;
+    font-family: monospace;
     margin: 0px;
 }
 
@@ -15,7 +16,6 @@ body::before {
 }
 
 h1{
-    font-family: monospace;
     margin: 10px;
 }
 
@@ -49,21 +49,19 @@ select{
 }
 
 button{
-    font-family: monospace;
     font-size: 18px;
+    font-family: monospace;
     border-radius: 4px;
     min-height: 35px;
 }
 
 table{
-    font-family: monospace;
     font-size: 18px;
     width: 100%;
     /* border-collapse: collapse; */
 }
 
 .setLabel{
-    font-family: monospace;
     font-size: 16px;
     display: block;
     padding-left: 2em;
@@ -91,18 +89,13 @@ table{
     white-space: pre-line;
 }
 
-/* td{
-    border-style: solid;
-    border-width: 2px;
-} */
-
 .alignRight{
     display: flex;
     flex-direction: row;
     align-content: end;
 }
 
-#vbox{
+.vbox{
     display: flex;
     flex-direction: column;
     height: 100dvh;
@@ -111,7 +104,14 @@ table{
     box-sizing: border-box;
 }
 
-#historyScrollBox{
+.hbox{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 10px;
+}
+
+.scrollBox{
     flex-grow: 1;
     overflow-y: auto;
 }

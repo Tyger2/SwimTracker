@@ -13,43 +13,22 @@
 
 <body>
 
-    
-    <div id="vbox" style="background-color: #ff000055;">
-        <div id="topBox" style="background-color: blue;">
-            <h1 style="text-align: center;">Swim Tracker</h1>
+    <div class="vbox">
+        <div style="text-align: center;">
+            <h1>Swim Tracker</h1>
         </div>
-        <div id="historyScrollBox" style="background-color: red;">
-            <table id="workoutsContainer">
 
+        <div class="scrollBox">
+            <table id="workoutsContainer">
+                <!-- Workout Rows go here -->
             </table>
         </div>
 
-        <div id="botBox" style="background-color: green; text-align: center; margin: 10px;">
+        <div class="hbox" style="justify-content: center;">
             <button id="addWorkout" onclick="window.location.href='./pages/edit-workout.html'">Add Workout</button>
         </div>
     </div>
 
-<!-- 
-    <h1 style="text-align: center;">Swim Tracker</h1>
-    <table>
-        <thead>
-            <tr>
-                <td colspan="3", style="text-align: center; padding-bottom: 5px;"><p><b>Workout History</b></p></td>
-            </tr>
-        </thead>
-
-        <tbody id="workoutsContainer">
-        </tbody>
-
-        <tfoot>
-            <tr>
-                <td colspan="3" style="text-align: center; padding-top: 15px;">
-                <a href="./pages/edit-workout.html" id="addWorkout">Add Workout</a>
-                </td>
-            </tr>
-        </tfoot>
-    </table>
- -->
     <script type="module" src="./js/index.js"></script>
 
 </body>
