@@ -1,5 +1,5 @@
 const cachePrefix = "swim-tracker-";
-const cacheName = `${cachePrefix}v3`;
+const cacheName = `${cachePrefix}v4`;
 const appFiles = [
     "./index.html",
     "./pages/edit-workout.html",
