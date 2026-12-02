@@ -56,3 +56,9 @@ self.addEventListener("fetch", (event) => {
         return (await cache.match(url)) ?? fetch(event.request);
     })());
 });
+
+self.addEventListener("message", (event)=> {
+    if (event.data === "GET_VERSION"){
+        Event.PORTS[0]?.postMessage(version);
+    }
+});
