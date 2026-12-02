@@ -56,9 +56,11 @@ for (const [index, savedSet] of currentWorkout.sets.entries()){
 }
 
 function deleteSet(index){
-    currentWorkout.sets.splice(index, 1);
-    sessionStorage.setItem("currentWorkout", JSON.stringify(currentWorkout));
-    window.location.reload();
+    if(confirm("Delete Set?")){
+        currentWorkout.sets.splice(index, 1);
+        sessionStorage.setItem("currentWorkout", JSON.stringify(currentWorkout));
+        window.location.reload();
+    }
 }
 
 function editSet(index){

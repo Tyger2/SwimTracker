@@ -1,9 +1,9 @@
 {
     "name": "Swim Tracker",
     "short": "SwimTracker",
-    "start_url": "/index.html",
+    "start_url": "/SwimTracker/",
     "id": "./",
-    "scope": "./",
+    "scope": "/SwimTracker/",
     "display": "standalone",
     "orientation": "portrait-primary",
     "background_color": "#d0e8ef",

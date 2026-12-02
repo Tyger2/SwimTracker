@@ -72,10 +72,12 @@ for (const [index, workout] of workoutHistory.entries()){
 }
 
 function deleteWorkout(index){
-    workoutHistory.splice(index, 1)
-    localStorage.setItem("workoutHistory", JSON.stringify(workoutHistory))
-    window.location.reload()
-    console.log("yo")
+    if (confirm("Delete Workout?")){
+        workoutHistory.splice(index, 1)
+        localStorage.setItem("workoutHistory", JSON.stringify(workoutHistory))
+        window.location.reload()
+        console.log("yo")
+    }
 }
 
 if ("serviceWorker" in navigator) {
