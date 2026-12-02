@@ -1,5 +1,6 @@
 const cachePrefix = "swim-tracker-";
-const cacheName = `${cachePrefix}v6`;
+const version = "v7"
+const cacheName = `${cachePrefix}${version}`;
 const appFiles = [
     "./index.html",
     "./pages/edit-workout.html",
@@ -59,6 +60,6 @@ self.addEventListener("fetch", (event) => {
 
 self.addEventListener("message", (event)=> {
     if (event.data === "GET_VERSION"){
-        Event.PORTS[0]?.postMessage(version);
+        Event.ports[0]?.postMessage(version);
     }
 });
