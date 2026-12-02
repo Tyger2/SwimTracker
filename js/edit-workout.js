@@ -2,7 +2,8 @@ import { SwimSet } from "./classes/SwimSet.js";
 import { Workout } from "./classes/Workout.js";
 
 const tbody = document.getElementById("setsContainer")
-const currentWorkout = JSON.parse(sessionStorage.getItem("currentWorkout") ?? new Workout())
+const currentWorkout = JSON.parse(sessionStorage.getItem("currentWorkout")) ?? new Workout()
+sessionStorage.setItem("currentWorkout", JSON.stringify(currentWorkout));
 const dateInput = document.getElementById("dateInput")
 dateInput.setAttribute("value", currentWorkout.date)
 dateInput.addEventListener("input", () => {
@@ -55,7 +56,7 @@ function confirmWorkout(){
     const workoutHistory = JSON.parse(localStorage.getItem("workoutHistory")) || []
     const currentWorkoutId = JSON.parse(sessionStorage.getItem("currentWorkoutId"))
     console.log(currentWorkoutId)
-    
+
     if (currentWorkoutId) {
         const workout = workoutHistory.find(workout => workout.id === currentWorkoutId);
         if(!workout) return;
