@@ -15,7 +15,7 @@ confirmButton.addEventListener("click", () =>{
     const workoutHistory = JSON.parse(localStorage.getItem("workoutHistory")) || []
     workoutHistory.push(currentWorkout)
     localStorage.setItem("workoutHistory", JSON.stringify(workoutHistory))
-    window.location.href = "index.html"
+    window.location.href = "../index.html"
 })
 
 for (const [index, savedSet] of currentWorkout.sets.entries()){
