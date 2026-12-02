@@ -1,5 +1,5 @@
 body{
-    background-image: url("waterTile.jpg");
+    background-image: url("../img/waterTile.jpg");
     font-size: 18px;
 }
 
@@ -9,8 +9,12 @@ body::before {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: url("waterTile.jpg");
+    background-image: url("../img/waterTile.jpg");
     background-repeat: repeat;
+}
+
+h1{
+    font-family: monospace;
 }
 
 a:link{

@@ -1,5 +1,5 @@
-import { Workout } from "./Workout.js";
-import { SwimSet } from "./SwimSet.js";
+import { Workout } from "./classes/Workout.js";
+import { SwimSet } from "./classes/SwimSet.js";
 
 const addWorkoutLink = document.getElementById("addWorkout")
 const workoutsContainer = document.getElementById("workoutsContainer")
