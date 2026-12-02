@@ -6,13 +6,13 @@ const workoutsContainer = document.getElementById("workoutsContainer")
 
 addWorkoutButton.addEventListener("click", () =>{
     sessionStorage.setItem("currentWorkout", JSON.stringify(new Workout()));
-
+    sessionStorage.removeItem("currentWorkoutId")
 })
 
 const workoutHistory = JSON.parse(localStorage.getItem("workoutHistory")) || []
 workoutHistory.sort((a, b) => a.date.localeCompare(b.date))
 
-for (const [index, workout] of workoutHistory.entries()){
+for (const workout of workoutHistory){
     const row = document.createElement("tr")
     row.classList.add("swimSetRow")
     const col1 = document.createElement("td")
@@ -35,18 +35,14 @@ for (const [index, workout] of workoutHistory.entries()){
     editButton.textContent = "\u270F\uFE0F";
     editButton.classList.add("iconButton")
     editButton.setAttribute("aria-label", "Edit set");
-    editButton.style.height = "25px"
-    editButton.style.width = "35px"
-    editButton.addEventListener("click", () => editWorkout(index))
+    editButton.addEventListener("click", () => editWorkout(workout.id))
 
     const delButton = document.createElement("button");
     delButton.type = "button";
     delButton.textContent = "\u{1F5D1}\uFE0F";
     delButton.classList.add("iconButton")
     delButton.setAttribute("aria-label", "Delete set");
-    delButton.style.height = "25px"
-    delButton.style.width = "35px"
-    delButton.addEventListener("click", () => deleteWorkout(index))
+    delButton.addEventListener("click", () => deleteWorkout(workout.id))
 
     const buttonDiv = document.createElement("div")
     buttonDiv.classList.add("buttonStack")
@@ -71,12 +67,27 @@ for (const [index, workout] of workoutHistory.entries()){
 
 }
 
-function deleteWorkout(index){
+function editWorkout(id){
+    const workout = workoutHistory.find(workout => workout.id === id);
+    if (!workout) return;
+
+    sessionStorage.setItem("currentWorkout", JSON.stringify(workout));
+    sessionStorage.setItem("currentWorkoutId", JSON.stringify(id));
+    window.location.href="./pages/edit-workout.html";
+
+}
+
+function deleteWorkout(id){
+    
     if (confirm("Delete Workout?")){
-        workoutHistory.splice(index, 1)
-        localStorage.setItem("workoutHistory", JSON.stringify(workoutHistory))
-        window.location.reload()
-        console.log("yo")
+        const workoutHistory = JSON.parse(localStorage.getItem("workoutHistory")) || [];
+        const workout = workoutHistory.find(workout => workout.id ===id);
+        if(!workout) return;
+
+        const index = workoutHistory.indexOf(workout);
+        workoutHistory.splice(index, 1);
+        localStorage.setItem("workoutHistory", JSON.stringify(workoutHistory));
+        window.location.reload();
     }
 }
 

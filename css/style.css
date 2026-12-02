@@ -70,6 +70,9 @@ table{
 
 .iconButton{
     font-size: 12px;
+    width: 30px;
+    margin: 1px;
+    box-shadow: 2px 2px 2px rgba(0,0,0,0.3);
 }
 
 .swimSetRow{
@@ -114,4 +117,5 @@ table{
 .scrollBox{
     flex-grow: 1;
     overflow-y: auto;
+    justify-content: center;
 }

@@ -3,7 +3,7 @@ const strokeNames = {
     breast: "Breast",
     backstr: "Back",
     bfly: "Fly",
-    medly: "Medly",
+    medly: "IM",
     freebreast: "Free/Breast"
 };
 
@@ -30,12 +30,31 @@ export class SwimSet {
     {
         let writeup = `${this.reps} x ${this.distance} ${strokeNames[this.stroke]}`;
 
+        let type = [
+            this.kick ? "k" : "",
+            this.drill ? "d" : "",
+            this.swim ? "s" : "",
+            this.pull ? "p" : ""
+        ].filter(Boolean).join("/");
+
+        let speed = [
+            this.easy ? "ez" : "",
+            this.sprint ? "f" : ""
+        ].filter(Boolean).join("/")
+
+        if (type) writeup += ", " + type
+        if (speed) writeup += ", " + speed
+
+        if (this.brokenDist > 0){
+            writeup += `, /\u2060/\u2060${this.brokenDist}`
+        }
+
         const minutes = this.intMin.toString()
         const seconds = this.intSec.toString().padStart(2, "0");
         const interval = `${minutes}:${seconds}`;
 
         if (interval != "0:00"){
-            writeup += ` on the ${interval}`;
+            writeup += `, \u23F1\u2060${interval}`;
         }
 
         return writeup;

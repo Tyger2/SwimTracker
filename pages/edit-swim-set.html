@@ -23,11 +23,11 @@
             <table>
                 <tr>
                     <td><label for="reps">Reps</label></td>
-                    <td><input id="reps" type="number" min="1" value="1"></td>
+                    <td><input id="reps" type="text" inputmode="numeric" onfocus="this.select()" value="1"></td>
                 </tr>
                 <tr>
                     <td><label for="dist">Distance</label></td>
-                    <td><input id="dist" type="number" min="0" step="25" value="100"></td>
+                    <td><input id="dist" type="text" inputmode="numeric" onfocus="this.select()" value="100"></td>
                 </tr>
                 <tr>
                     <td><label for="stroke">Stroke</label></td>
@@ -43,7 +43,10 @@
                 </tr>
                 <tr>
                     <td><label for="intMin">Interval</label></td>
-                    <td><input type="number" id="intMin" value="0">min <input type="number" id="intSec" value="0" step="5">sec</td>
+                    <td>
+                        <input type="text" inputmode="numeric" onfocus="this.select()" id="intMin" value="0" size="2">min 
+                        <input type="text" inputmode="numeric" onfocus="this.select()" id="intSec" value="0" size="2">sec
+                    </td>
                     
                 </tr>
                 <tr>
@@ -72,7 +75,7 @@
                 </tr>
                 <tr>
                     <td><label for="brokenDist">Broken by</label></td>
-                    <td><input id="brokenDist" placeholder="distance" type="number" step="25" min="0"></td>
+                    <td><input id="brokenDist" placeholder="distance" type="text" inputmode="numeric" onfocus="this.select()"></td>
                 </tr>
                 <tr>
                     <td colspan="2" style="padding-top: 10px; text-align: center;">
@@ -90,8 +93,8 @@
         </div>
 
         <div class="hbox">
-            <button id="cancel" onclick="location.href='./edit-workout.html'">Cancel</button>
-            <button id="confirm">Confirm</button>
+            <button id="cancelButton">Cancel</button>
+            <button id="confirmButton">Confirm</button>
         </div>
     </div>
 
