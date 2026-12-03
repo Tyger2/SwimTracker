@@ -20,7 +20,7 @@
             <h1>Swim Set</h1>
         </div>
 
-        <div class="scrollBox">
+        <div style="display: flex; flex-direction: column; justify-content: center; flex-grow: 1;">
             <table>
                 <tr>
                     <td><label for="reps">Reps</label></td>
@@ -41,54 +41,47 @@
                         <input type="text" inputmode="numeric" onfocus="this.select()" id="intSec" value="0" size="2">sec
                     </td>
                 </tr>
-                <tr>
-                    <td colspan="2">
-                        <div style="display: flex; flex-direction: column;">
-                            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
-                                <input type="checkbox" id="fly" class="toggleButton">
-                                <label for="fly">Fly</label>
-                                <input type="checkbox" id="back" class="toggleButton">
-                                <label for="back">Back</label>
-                                <input type="checkbox" id="breast" class="toggleButton">
-                                <label for="breast">Breast</label>
-                            </div>
-                            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
-                                <input type="checkbox" id="free" class="toggleButton">
-                                <label for="free">Free</label>
-                                <input type="checkbox" id="medly" class="toggleButton">
-                                <label for="medly">Medly</label>
-                                <input type="checkbox" id="choice" class="toggleButton">
-                                <label for="choice">Choice</label>
-                            </div>
-                            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
-                                <input type="checkbox" id="kick" class="toggleButton">
-                                <label for="kick">Kick</label>
-                                <input type="checkbox" id="drill" class="toggleButton">
-                                <label for="drill">Drill</label>
-                                <input type="checkbox" id="swim" class="toggleButton">
-                                <label for="swim">Swim</label>
-                                <input type="checkbox" id="pull" class="toggleButton">
-                                <label for="pull">Pull</label>
-                            </div>
-                            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
-                                <input type="checkbox" id="easy" class="toggleButton">
-                                <label for="easy">Easy</label>
-                                <input type="checkbox" id="sprint" class="toggleButton">
-                                <label for="sprint">Sprint</label>
-
-                            </div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2" style="padding-top: 10px; text-align: center;">
-                    <label id="preview" style="font-style: italic;">Set Preview</label>
-                    </td>
-                </tr>
-                <tr>
-                    <td colspan="2"><hr color="#888888"/></td>
-                </tr>
             </table>
+        </div>
+
+        <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;">
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
+                <input type="checkbox" id="fly" class="toggleButton">
+                <label for="fly">Fly</label>
+                <input type="checkbox" id="back" class="toggleButton">
+                <label for="back">Back</label>
+                <input type="checkbox" id="breast" class="toggleButton">
+                <label for="breast">Breast</label>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
+                <input type="checkbox" id="free" class="toggleButton">
+                <label for="free">Free</label>
+                <input type="checkbox" id="medly" class="toggleButton">
+                <label for="medly">Medly</label>
+                <input type="checkbox" id="choice" class="toggleButton">
+                <label for="choice">Choice</label>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
+                <input type="checkbox" id="kick" class="toggleButton">
+                <label for="kick">Kick</label>
+                <input type="checkbox" id="drill" class="toggleButton">
+                <label for="drill">Drill</label>
+                <input type="checkbox" id="swim" class="toggleButton">
+                <label for="swim">Swim</label>
+                <input type="checkbox" id="pull" class="toggleButton">
+                <label for="pull">Pull</label>
+            </div>
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
+                <input type="checkbox" id="easy" class="toggleButton">
+                <label for="easy">Easy</label>
+                <input type="checkbox" id="sprint" class="toggleButton">
+                <label for="sprint">Sprint</label>
+
+            </div>
+        </div>
+
+        <div style="text-align: center; flex-grow: 1; justify-content: center; display: flex; flex-direction: column;">
+            <label id="preview" style="font-style: italic;">Set Preview</label>
         </div>
 
         <div class="hbox">
