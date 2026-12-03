@@ -1,5 +1,5 @@
 const cachePrefix = "swim-tracker-";
-const version = "v1.09"
+const version = "v1.10"
 const cacheName = `${cachePrefix}${version}`;
 const appFiles = [
     "./index.html",

@@ -13,6 +13,8 @@ const workoutHistory = JSON.parse(localStorage.getItem("workoutHistory")) || []
 workoutHistory.sort((a, b) => a.date.localeCompare(b.date))
 
 for (const workout of workoutHistory){
+    let totalDist = 0
+
     const row = document.createElement("tr")
     row.classList.add("swimSetRow")
     const col1 = document.createElement("td")
@@ -25,10 +27,20 @@ for (const workout of workoutHistory){
     for (const savedSet of workout.sets){
         const swimSet = Object.assign(new SwimSet(), savedSet);
         const setLabel = document.createElement("label")
+        totalDist += (swimSet.distance * swimSet.reps)
         setLabel.classList.add("setLabel")
         setLabel.textContent = swimSet.textify()
         col2.appendChild(setLabel)
     }
+
+    const totalDistLabel = document.createElement("label")
+    totalDistLabel.style.fontStyle = "italic"
+    totalDistLabel.classList.add("setLabel")
+    totalDistLabel.style.paddingLeft = "3em"
+    totalDistLabel.style.marginTop = "5px"
+    totalDistLabel.style.textAlign = "right"
+    totalDistLabel.textContent = totalDist + "m"
+    col2.appendChild(totalDistLabel)
 
     const editButton = document.createElement("button");
     editButton.type = "button";
