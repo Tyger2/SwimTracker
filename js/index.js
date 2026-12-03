@@ -12,7 +12,7 @@ addWorkoutButton.addEventListener("click", () =>{
 const workoutHistory = JSON.parse(localStorage.getItem("workoutHistory")) || []
 workoutHistory.sort((a, b) => a.date.localeCompare(b.date))
 
-for (const workout of workoutHistory){
+for (const [index, workout] of workoutHistory.entries()){
     let totalDist = 0
 
     const row = document.createElement("tr")
@@ -69,15 +69,24 @@ for (const workout of workoutHistory){
     row.appendChild(col3)
     workoutsContainer.appendChild(row)
 
-    const lineRow = document.createElement('tr')
-    const lineCol = document.createElement('td')
-    lineCol.setAttribute("colspan", 3)
-    const line = document.createElement('hr')
-    lineCol.appendChild(line)
-    lineRow.appendChild(lineCol)
-    workoutsContainer.appendChild(lineRow)
+    if (index < workoutHistory.length -1){
+        const lineRow = document.createElement('tr')
+        const lineCol = document.createElement('td')
+        lineCol.setAttribute("colspan", 3)
+        const line = document.createElement('hr')
+        lineCol.appendChild(line)
+        lineRow.appendChild(lineCol)
+        workoutsContainer.appendChild(lineRow)
+    }
 
 }
+
+const scrollBox = document.getElementById("scrollBox")
+scrollBox.scrollTop = scrollBox.scrollHeight - scrollBox.clientHeight
+scrollBox.addEventListener("scroll", () => {
+    scrollBox.classList.toggle("fadeTop", scrollBox.scrollTop > 0)
+    scrollBox.classList.toggle("fadeBottom", (scrollBox.scrollTop + scrollBox.clientHeight) < scrollBox.scrollHeight)
+});
 
 function editWorkout(id){
     const workout = workoutHistory.find(workout => workout.id === id);

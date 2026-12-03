@@ -119,3 +119,10 @@ function editSet(index){
 if (currentWorkout.sets.length > 0){
     confirmButton.removeAttribute("disabled")
 }
+
+const scrollBox = document.getElementById("scrollBox")
+scrollBox.scrollTop = scrollBox.scrollHeight - scrollBox.clientHeight
+scrollBox.addEventListener("scroll", () => {
+    scrollBox.classList.toggle("fadeTop", scrollBox.scrollTop > 0)
+    scrollBox.classList.toggle("fadeBottom", (scrollBox.scrollTop + scrollBox.clientHeight) < scrollBox.scrollHeight)
+});

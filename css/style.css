@@ -119,6 +119,15 @@ table{
     flex-grow: 1;
     overflow-y: auto;
     justify-content: center;
+    padding-bottom: 20px;
+}
+
+.fadeTop{
+    mask-image: linear-gradient(to bottom, #00000000 0px, black 50px);
+}
+
+.fadeBottom{
+    mask-image: linear-gradient(to top, transparent 0px, black 50px);
 }
 
 .toggleButton {
