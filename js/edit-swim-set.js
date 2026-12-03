@@ -6,7 +6,12 @@ const currentSet = JSON.parse(sessionStorage.getItem("currentSet")) || new SwimS
 const previewLabel = document.getElementById("preview");
 const repsInput = document.getElementById("reps");
 const distInput = document.getElementById("dist");
-const strokeInput = document.getElementById("stroke");
+const flyInput = document.getElementById("fly");
+const backInput = document.getElementById("back");
+const breastInput = document.getElementById("breast");
+const freeInput = document.getElementById("free");
+const medlyInput = document.getElementById("medly");
+const choiceInput = document.getElementById("choice");
 const kickInput = document.getElementById("kick");
 const drillInput = document.getElementById("drill");
 const swimInput = document.getElementById("swim");
@@ -14,12 +19,17 @@ const pullInput = document.getElementById("pull");
 const easyInput = document.getElementById("easy");
 const sprintInput = document.getElementById("sprint");
 const brokenDistInput = document.getElementById("brokenDist")
-const intMin = new WrappingNumber(document.getElementById("intMin"), 0, 100);
-const intSec = new WrappingNumber(document.getElementById("intSec"), 0, 55, 5);
+const intMinInput = new WrappingNumber(document.getElementById("intMin"), 0, 100);
+const intSecInput = new WrappingNumber(document.getElementById("intSec"), 0, 55, 5);
 
 repsInput.value = currentSet.reps;
 distInput.value = currentSet.distance;
-strokeInput.value = currentSet.stroke;
+flyInput.checked = currentSet.fly;
+backInput.checked = currentSet.back;
+breastInput.checked = currentSet.breast;
+freeInput.checked = currentSet.free;
+medlyInput.checked = currentSet.medly;
+choiceInput.checked = currentSet.choice;
 kickInput.checked = currentSet.kick;
 drillInput.checked = currentSet.drill;
 swimInput.checked = currentSet.swim;
@@ -27,8 +37,8 @@ pullInput.checked = currentSet.pull;
 easyInput.checked = currentSet.easy;
 sprintInput.checked = currentSet.sprint;
 brokenDistInput.value = currentSet.brokenDist;
-intMin.input.value = currentSet.intMin;
-intSec.input.value = currentSet.intSec;
+intMinInput.input.value = currentSet.intMin;
+intSecInput.input.value = currentSet.intSec;
 
 const confirm = document.getElementById("confirmButton");
 confirm.addEventListener("click", confirmSet);
@@ -39,9 +49,14 @@ function makeSet(){
     return new SwimSet(
         repsInput.value,
         distInput.value,
-        strokeInput.value,
-        intMin.input.value,
-        intSec.input.value,
+        intMinInput.input.value,
+        intSecInput.input.value,
+        flyInput.checked,
+        backInput.checked,
+        breastInput.checked,
+        freeInput.checked,
+        medlyInput.checked,
+        choiceInput.checked,
         kickInput.checked,
         drillInput.checked,
         swimInput.checked,
@@ -75,8 +90,9 @@ function updateLabel(){
     previewLabel.textContent=makeSet().textify();
 }
 
-for (const item of [repsInput, distInput, strokeInput, kickInput, drillInput, swimInput,
-    pullInput, easyInput, sprintInput, brokenDistInput, intMin.input, intSec.input]){
+for (const item of [repsInput, distInput, kickInput, drillInput, swimInput,
+    pullInput, easyInput, sprintInput, brokenDistInput, intMinInput.input, intSecInput.input,
+    medlyInput, flyInput, backInput, breastInput, freeInput, choiceInput]){
         item.addEventListener("input", updateLabel);
     }
 

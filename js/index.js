@@ -91,21 +91,6 @@ function deleteWorkout(id){
     }
 }
 
-function showVersion() {
-    const worker = navigator.serviceWorker.controller;
-    if (!worker) return;
-
-    const channel = new MessageChannel();
-    channel.port1.onmessage = (event) => {
-        document.getElementById("app-version").textContent = event.data;
-        channel.port1.close();
-    };
-    worker.postMessage("GET_VERSION", [channel.port2]);
-}
-
-navigator.serviceWorker.addEventListener("controllerchange", showVersion);
-showVersion();
-
 if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch((error) => {
         console.error("Could not enable offline mode:", error);

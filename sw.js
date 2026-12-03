@@ -1,5 +1,5 @@
 const cachePrefix = "swim-tracker-";
-const version = "v7"
+const version = "v1.08"
 const cacheName = `${cachePrefix}${version}`;
 const appFiles = [
     "./index.html",
@@ -56,10 +56,4 @@ self.addEventListener("fetch", (event) => {
         const cache = await caches.open(cacheName);
         return (await cache.match(url)) ?? fetch(event.request);
     })());
-});
-
-self.addEventListener("message", (event)=> {
-    if (event.data === "GET_VERSION"){
-        Event.ports[0]?.postMessage(version);
-    }
 });

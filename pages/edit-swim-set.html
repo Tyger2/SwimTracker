@@ -31,16 +31,8 @@
                     <td><input id="dist" type="text" inputmode="numeric" onfocus="this.select()" value="100"></td>
                 </tr>
                 <tr>
-                    <td><label for="stroke">Stroke</label></td>
-                    <td><select name="stroke" id="stroke">
-                        <option value="free">Freestyle</option>
-                        <option value="breast">Breaststroke</option>
-                        <option value="backstr">Backstroke</option>
-                        <option value="bfly">Butterfly</option>
-                        <option value="medly">Medly</option>
-                        <option value="freebreast">Free/Breast</option>
-                    </select>
-                    <button id="addstroke">+</button></td>
+                    <td><label for="brokenDist">Broken by</label></td>
+                    <td><input id="brokenDist" placeholder="distance" type="text" inputmode="numeric" onfocus="this.select()"></td>
                 </tr>
                 <tr>
                     <td><label for="intMin">Interval</label></td>
@@ -48,35 +40,45 @@
                         <input type="text" inputmode="numeric" onfocus="this.select()" id="intMin" value="0" size="2">min 
                         <input type="text" inputmode="numeric" onfocus="this.select()" id="intSec" value="0" size="2">sec
                     </td>
-                    
                 </tr>
                 <tr>
-                    <td><label for="kick">Kick</label></td>
-                    <td><input type="checkbox" id="kick"></td>
-                </tr>
-                <tr>
-                    <td><label for="drill">Drill</label></td>
-                    <td><input type="checkbox" id="drill"></td>
-                </tr>
-                <tr>
-                    <td><label for="swim">Swim</label></td>
-                    <td><input type="checkbox" id="swim"></td>
-                </tr>
-                <tr>
-                    <td><label for="pull">Pull</label></td>
-                    <td><input type="checkbox" id="pull" role="switch"></td>
-                </tr>
-                <tr>
-                    <td><label for="easy">Easy</label></td>
-                    <td><input type="checkbox" id="easy"></td>
-                </tr>
-                <tr>
-                    <td><label for="sprint">Sprint</label></td>
-                    <td><input type="checkbox" id="sprint"></td>
-                </tr>
-                <tr>
-                    <td><label for="brokenDist">Broken by</label></td>
-                    <td><input id="brokenDist" placeholder="distance" type="text" inputmode="numeric" onfocus="this.select()"></td>
+                    <td colspan="2">
+                        <div style="display: flex; flex-direction: column;">
+                            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
+                                <input type="checkbox" id="fly" class="toggleButton">
+                                <label for="fly">Fly</label>
+                                <input type="checkbox" id="back" class="toggleButton">
+                                <label for="back">Back</label>
+                                <input type="checkbox" id="breast" class="toggleButton">
+                                <label for="breast">Breast</label>
+                            </div>
+                            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
+                                <input type="checkbox" id="free" class="toggleButton">
+                                <label for="free">Free</label>
+                                <input type="checkbox" id="medly" class="toggleButton">
+                                <label for="medly">Medly</label>
+                                <input type="checkbox" id="choice" class="toggleButton">
+                                <label for="choice">Choice</label>
+                            </div>
+                            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
+                                <input type="checkbox" id="kick" class="toggleButton">
+                                <label for="kick">Kick</label>
+                                <input type="checkbox" id="drill" class="toggleButton">
+                                <label for="drill">Drill</label>
+                                <input type="checkbox" id="swim" class="toggleButton">
+                                <label for="swim">Swim</label>
+                                <input type="checkbox" id="pull" class="toggleButton">
+                                <label for="pull">Pull</label>
+                            </div>
+                            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
+                                <input type="checkbox" id="easy" class="toggleButton">
+                                <label for="easy">Easy</label>
+                                <input type="checkbox" id="sprint" class="toggleButton">
+                                <label for="sprint">Sprint</label>
+
+                            </div>
+                        </div>
+                    </td>
                 </tr>
                 <tr>
                     <td colspan="2" style="padding-top: 10px; text-align: center;">
@@ -85,10 +87,6 @@
                 </tr>
                 <tr>
                     <td colspan="2"><hr color="#888888"/></td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td style="text-align: right;"></td>
                 </tr>
             </table>
         </div>

@@ -25,8 +25,16 @@ for (const [index, savedSet] of currentWorkout.sets.entries()){
     const col1 = document.createElement("td");
     const col2 = document.createElement("td");
     const label = document.createElement("label");
+    const upButton = document.createElement("button");
     const editButton = document.createElement("button");
     const delButton = document.createElement("button");
+
+    upButton.type = "button";
+    upButton.textContent = "\u25B2";
+    upButton.classList.add("iconButton");
+    upButton.setAttribute("aria-label", "Move set up");
+    upButton.disabled = index === 0;
+    upButton.addEventListener("click", () => moveSetUp(index));
 
     editButton.type = "button";
     editButton.textContent = "\u270F\uFE0F";
@@ -46,6 +54,7 @@ for (const [index, savedSet] of currentWorkout.sets.entries()){
     col2.style.textAlign = "right";
 
     col1.appendChild(label);
+    col2.appendChild(upButton);
     col2.appendChild(editButton);
     col2.appendChild(delButton);
 
@@ -77,6 +86,14 @@ function cancelWorkout(){
     window.location.href = "../index.html"
 }
 
+function moveSetUp(index) {
+    const sets = currentWorkout.sets;
+    if (index <= 0 || index >= sets.length) return;
+
+    [sets[index - 1], sets[index]] = [sets[index], sets[index - 1]];
+    sessionStorage.setItem("currentWorkout", JSON.stringify(currentWorkout));
+    window.location.reload();
+}
 
 function deleteSet(index){
     if(confirm("Delete Set?")){

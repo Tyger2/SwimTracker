@@ -1,22 +1,19 @@
-const strokeNames = {
-    free: "Free",
-    breast: "Breast",
-    backstr: "Back",
-    bfly: "Fly",
-    medly: "IM",
-    freebreast: "Free/Breast"
-};
-
 export class SwimSet {
-    constructor (reps=1, distance=100, stroke="free", intMin=0, intSec=0,
+    constructor (reps=1, distance=100, intMin=0, intSec=0,
+        fly=false, back=false, breast=false, free=true, medly=false, choice=false,
         kick=false, drill=false, swim=false, pull=false, easy=false,
         sprint=false, brokenDist=0) {
         
         this.reps = reps;
         this.distance = distance;
-        this.stroke = stroke;
         this.intMin = intMin;
         this.intSec = intSec;
+        this.fly = fly;
+        this.back = back;
+        this.breast = breast;
+        this.free = free;
+        this.medly = medly;
+        this.choice = choice;
         this.kick = kick;
         this.drill = drill;
         this.swim = swim;
@@ -28,7 +25,20 @@ export class SwimSet {
 
     textify()
     {
-        let writeup = `${this.reps} x ${this.distance} ${strokeNames[this.stroke]}`;
+        let writeup = `${this.reps} x ${this.distance}`;
+
+        let stroke = [
+            this.fly ? "Fly" : "",
+            this.back ? "Back" : "",
+            this.breast ? "Breast" : "",
+            this.free ? "Free" : "",
+            this.medly ? "IM" : "",
+            this.choice ? "Choice" : ""
+        ].filter(Boolean).join("/")
+
+        if (this.brokenDist > 0){
+            writeup += `/\u2060/\u2060${this.brokenDist}`
+        }
 
         let type = [
             this.kick ? "k" : "",
@@ -42,12 +52,9 @@ export class SwimSet {
             this.sprint ? "f" : ""
         ].filter(Boolean).join("/")
 
+        if (stroke) writeup += " " + stroke
         if (type) writeup += ", " + type
         if (speed) writeup += ", " + speed
-
-        if (this.brokenDist > 0){
-            writeup += `, /\u2060/\u2060${this.brokenDist}`
-        }
 
         const minutes = this.intMin.toString()
         const seconds = this.intSec.toString().padStart(2, "0");
