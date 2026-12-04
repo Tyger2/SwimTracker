@@ -1,6 +1,13 @@
 import { SwimSet } from "./classes/SwimSet.js";
 
-const currentSet = JSON.parse(sessionStorage.getItem("currentSet")) || new SwimSet()
+const pageHeader = document.getElementById("pageHeader");
+let currentSet = new SwimSet();
+const savedSet=JSON.parse(sessionStorage.getItem("currentSet"))
+
+if (savedSet){
+    Object.assign(currentSet, savedSet);
+    pageHeader.textContent = "Edit Set"
+};
 
 const previewLabel = document.getElementById("preview");
 const repsInput = document.getElementById("reps");

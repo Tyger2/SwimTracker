@@ -67,7 +67,7 @@ export class SwimSet {
 
         if (minutes || seconds) interval = String(minutes) + ":" + String(seconds).padStart(2, "0");
 
-        if(interval) writeup += `, \u23F1\u2060 ${interval}`;
+        if(interval) writeup += `, \u23F1\u2060\u00A0${interval}`;
 
         return writeup;
     }
