@@ -40,9 +40,14 @@ function updateWorkout(){
 function displayWorkout (){
     for (const [index, savedSet] of currentWorkout.sets.entries()){
         const swimSet =  Object.assign(new SwimSet(), savedSet);
-        const row = setsContainer.insertRow();
-        const col1 = document.createElement("td");
-        const col2 = document.createElement("td");
+
+        const row = document.createElement("div");
+        row.setAttribute("style", "display: flex; flex-direction: row; justify-content: space-between")
+
+        const col1 = document.createElement("div");
+        col1.setAttribute("style", "flex-grow: 1; display: flex; align-items: center; min-width: 0")
+        const col2 = document.createElement("div");
+        col2.setAttribute("style", "flex-shrink: 0; display: flex; align-items: center");
         const label = document.createElement("label");
         const upButton = document.createElement("button");
         const editButton = document.createElement("button");
@@ -79,6 +84,8 @@ function displayWorkout (){
 
         row.appendChild(col1);
         row.appendChild(col2);
+
+        setsContainer.appendChild(row)
     };
 };
 
