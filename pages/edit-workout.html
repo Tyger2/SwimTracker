@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="manifest" href="../manifest.json">
-    <link rel="apple-touch-icon" href="./icon-180.png">
+    <link rel="apple-touch-icon" href="../img/icon-180.png">
     <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
 </head>
 
@@ -19,7 +19,15 @@
     <div class="vbox">
         <div style="text-align: center;">
             <h1>Edit Workout</h1>
-            Date <input type="date" id="dateInput">
+            <div style="display: grid; grid-template-columns: auto auto; gap: 8px 20px; font-size: 16px;">
+                <label>Date</label>
+                <label>Duration</label>
+                <input type="date" id="dateInput" style="font-size: 16px;">
+                <div>
+                    <input id="durH" type="text" inputmode="numeric" onfocus="this.select()" size="2" placeholder="hr" style="font-size: 18px;">
+                    <input id="durM" type="text" inputmode="numeric" onfocus="this.select() "size="3" placeholder="min" style="font-size: 18px;">
+                </div>
+            </div>
         </div>
 
         <div class="scrollBox" style="margin-top: 20px;" id="scrollBox">

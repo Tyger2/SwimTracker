@@ -10,18 +10,18 @@
     "theme_color": "#087a9c",
     "icons": [
         {
-            "src": "/img/icon-180.png",
-            "type": "img/png",
+            "src": "./img/icon-180.png",
+            "type": "image/png",
             "sizes": "180x180"
         },
         {
-            "src": "/img/icon-192.png",
-            "type": "img/png",
+            "src": "./img/icon-192.png",
+            "type": "image/png",
             "sizes": "192x192"
         },
         {
-            "src": "/img/icon-512.png",
-            "type": "img/png",
+            "src": "./img/icon-512.png",
+            "type": "image/png",
             "sizes": "512x512"
         }
     ]

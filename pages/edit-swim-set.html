@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="manifest" href="../manifest.json">
-    <link rel="apple-touch-icon" href="./icon-180.png">
+    <link rel="apple-touch-icon" href="../img/icon-180.png">
     <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
 </head>
 
@@ -40,6 +40,10 @@
                         <input type="text" inputmode="numeric" onfocus="this.select()" id="intMin" value="0" size="2">min 
                         <input type="text" inputmode="numeric" onfocus="this.select()" id="intSec" value="0" size="2">sec
                     </td>
+                </tr>
+                <tr>
+                    <td><label for="other">Other</label></td>
+                    <td><input id="other" onfocus="this.select()"></td>
                 </tr>
             </table>
         </div>
@@ -74,6 +78,8 @@
             <div style="display: flex; justify-content: center; gap: 20px; margin-top: 10px;">
                 <input type="checkbox" id="easy" class="toggleButton">
                 <label for="easy">Easy</label>
+                <input type="checkbox" id="normal" class="toggleButton">
+                <label for="normal">Normal</label>
                 <input type="checkbox" id="sprint" class="toggleButton">
                 <label for="sprint">Sprint</label>
 

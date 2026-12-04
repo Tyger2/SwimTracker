@@ -3,6 +3,8 @@ export class Workout {
         this.id = Date.now() + "-" + Math.random().toString(36).slice(2);
         this.date = this.formatDate(new Date())
         this.sets = []
+        this.durH = 0
+        this.durM = 0
     }
 
     formatDate(dateIn) {

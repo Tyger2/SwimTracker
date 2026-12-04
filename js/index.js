@@ -15,14 +15,22 @@ workoutHistory.sort((a, b) => a.date.localeCompare(b.date))
 for (const [index, workout] of workoutHistory.entries()){
     let totalDist = 0
 
-    const row = document.createElement("tr")
-    row.classList.add("swimSetRow")
-    const col1 = document.createElement("td")
+    const headerRow = document.createElement("tr")
+    headerRow.classList.add("headerRow")
+    const headerCol = document.createElement("td")
+    headerCol.setAttribute("colspan", "2")
+
+    const headerLabel = document.createElement("label")
+    headerLabel.classList.add("headerLabel")
+    headerLabel.textContent = `${workout.date}`;
+
+    headerCol.appendChild(headerLabel)
+    headerRow.appendChild(headerCol)
+
+    const setsRow = document.createElement("tr")
+    setsRow.classList.add("swimSetRow")
     const col2 = document.createElement("td")
     const col3 = document.createElement("td")
-    const dateLabel = document.createElement("label")
-    dateLabel.classList.add("dateLabel")
-    dateLabel.textContent = `${workout.date.slice(0, 5)}\n${workout.date.slice(5)}`;
 
     for (const savedSet of workout.sets){
         const swimSet = Object.assign(new SwimSet(), savedSet);
@@ -33,14 +41,17 @@ for (const [index, workout] of workoutHistory.entries()){
         col2.appendChild(setLabel)
     }
 
-    const totalDistLabel = document.createElement("label")
-    totalDistLabel.style.fontStyle = "italic"
-    totalDistLabel.classList.add("setLabel")
-    totalDistLabel.style.paddingLeft = "3em"
-    totalDistLabel.style.marginTop = "5px"
-    totalDistLabel.style.textAlign = "right"
-    totalDistLabel.textContent = totalDist + "m"
-    col2.appendChild(totalDistLabel)
+    headerLabel.textContent += ` - ${totalDist}m`
+
+    const hours = Number(workout.durH) || 0;
+    const minutes = Number(workout.durM) || 0;
+
+    let time = [
+            hours ? `${hours}h` : "",
+            minutes ? `${minutes}m`: ""
+        ].filter(Boolean).join(" ");
+
+    if (time) headerLabel.textContent += ` - ${time}`
 
     const editButton = document.createElement("button");
     editButton.type = "button";
@@ -61,13 +72,12 @@ for (const [index, workout] of workoutHistory.entries()){
     buttonDiv.appendChild(editButton)
     buttonDiv.appendChild(delButton)
 
-    col1.appendChild(dateLabel)
     col3.appendChild(buttonDiv)
 
-    row.appendChild(col1)
-    row.appendChild(col2)
-    row.appendChild(col3)
-    workoutsContainer.appendChild(row)
+    setsRow.appendChild(col2)
+    setsRow.appendChild(col3)
+    workoutsContainer.appendChild(headerRow)
+    workoutsContainer.appendChild(setsRow)
 
     if (index < workoutHistory.length -1){
         const lineRow = document.createElement('tr')
