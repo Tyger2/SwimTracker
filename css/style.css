@@ -3,7 +3,7 @@ body{
     font-size: 18px;
     font-family: monospace;
     margin: 0px;
-    padding-top: env(safe-area-inset-top);
+    padding-top: 0;
 }
 
 body::before {
@@ -115,6 +115,8 @@ table{
     height: 100dvh;
     width: 100vw;
     padding: 10px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
     box-sizing: border-box;
 }
 
